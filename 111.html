@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотеатр онлайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f0f0f;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: #1a1a1a;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e50914;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e50914;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-bar input {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 4px;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .search-bar button {
+            padding: 0.5rem 1rem;
+            background-color: #e50914;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-top: 80px;
+            padding: 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://via.placeholder.com/1200x600') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .watch-btn {
+            background-color: #e50914;
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .watch-btn:hover {
+            background-color: #f40612;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #e50914;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .movie-card {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 1rem;
+        }
+
+        .movie-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-year {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .player-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 2000;
+        }
+
+        .video-player {
+            width: 80%;
+            height: 80%;
+            margin: 2% auto;
+            background-color: #000;
+        }
+
+        .close-player {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .footer {
+            background-color: #1a1a1a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">КИНОПЛЕЕР</div>
+            <ul class="nav-links">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Фильмы</a></li>
+                <li><a href="#">Сериалы</a></li>
+                <li><a href="#">Новинки</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск фильмов...">
+                <button>Найти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Смотрите фильмы онлайн</h1>
+                <p>Тысячи фильмов и сериалов в отличном качестве</p>
+                <button class="watch-btn">Смотреть сейчас</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Популярные фильмы</h2>
+            <div class="movies-grid" id="popular-movies">
+                <!-- Фильмы будут загружены через JavaScript -->
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Новинки</h2>
+            <div class="movies-grid" id="new-movies">
+                <!-- Фильмы будут загружены через JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <div class="player-container" id="player">
+        <button class="close-player" onclick="closePlayer()">×</button>
+        <video class="video-player" controls id="videoPlayer">
+            Ваш браузер не поддерживает видео тег.
+        </video>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Кинотеатр онлайн. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Пример данных фильмов
+        const movies = [
+            {
+                id: 1,
+                title: "Аватар",
+                year: "2009",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Аватар",
+                videoUrl: "https://example.com/video1.mp4"
+            },
+            {
+                id: 2,
+                title: "Мстители",
+                year: "2012",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Мстители",
+                videoUrl: "https://example.com/video2.mp4"
+            },
+            {
+                id: 3,
+                title: "Интерстеллар",
+                year: "2014",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Интерстеллар",
+                videoUrl: "https://example.com/video3.mp4"
+            },
+            {
+                id: 4,
+                title: "Начало",
+                year: "2010",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Начало",
+                videoUrl: "https://example.com/video4.mp4"
+            },
+            {
+                id: 5,
+                title: "Джокер",
+                year: "2019",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Джокер",
+                videoUrl: "https://example.com/video5.mp4"
+            },
+            {
+                id: 6,
+                title: "Оппенгеймер",
+                year: "2023",
+                poster: "https://via.placeholder.com/200x300/333/fff?text=Оппенгеймер",
+                videoUrl: "https://example.com/video6.mp4"
+            }
+        ];
+
+        // Функция для создания карточки фильма
+        function createMovieCard(movie) {
+            return `
+                <div class="movie-card" onclick="playMovie('${movie.videoUrl}')">
+                    <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-info">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-year">${movie.year}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Загрузка фильмов на страницу
+        function loadMovies() {
+            const popularMoviesGrid = document.getElementById('popular-movies');
+            const newMoviesGrid = document.getElementById('new-movies');
+
+            // Для демонстрации используем одни и те же фильмы
+            movies.forEach(movie => {
+                popularMoviesGrid.innerHTML += createMovieCard(movie);
+                newMoviesGrid.innerHTML += createMovieCard(movie);
+            });
+        }
+
+        // Функция для воспроизведения фильма
+        function playMovie(videoUrl) {
+            const player = document.getElementById('player');
+            const videoPlayer = document.getElementById('videoPlayer');
+            
+            videoPlayer.src = videoUrl;
+            player.style.display = 'block';
+            videoPlayer.play();
+        }
+
+        // Функция для закрытия плеера
+        function closePlayer() {
+            const player = document.getElementById('player');
+            const videoPlayer = document.getElementById('videoPlayer');
+            
+            videoPlayer.pause();
+            videoPlayer.src = '';
+            player.style.display = 'none';
+        }
+
+        // Поиск фильмов
+        function searchMovies() {
+            const searchInput = document.querySelector('.search-bar input');
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            // Здесь должна быть реализация поиска
+            console.log('Поиск:', searchTerm);
+            alert('Функция поиска в разработке');
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMovies();
+            
+            // Обработчик для кнопки поиска
+            document.querySelector('.search-bar button').addEventListener('click', searchMovies);
+            
+            // Обработчик для Enter в поле поиска
+            document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchMovies();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
